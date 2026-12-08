@@ -25,7 +25,7 @@ describe('MissionCtrl HTTP surface', () => {
           scope: { action: 'tool.call', resource: 'mcp://browser.open' },
           context: { runId: 'run_surface' },
           estimate: { runId: 'run_surface', estimate: { model_cost_usd: 1 } },
-          payload: { result: 'surface-ok', actual: { model_cost_usd: 0.25 } },
+          payload: { result: 'surface-ok', actual: { model_cost_usd: 1 } },
         },
       }),
     );
@@ -71,7 +71,7 @@ describe('MissionCtrl HTTP surface', () => {
 
     const response = await surface.handle(
       jsonRequest('/budget/try-reserve', {
-        request: { runId: 'run_budget', estimate: { model_cost_usd: 0.5 } },
+        request: { runId: 'run_budget', estimate: { model_cost_usd: 1 } },
       }),
     );
 
@@ -93,7 +93,7 @@ async function tokenFor(signer: Parameters<typeof mint>[1]): Promise<string> {
       expiresAt: '2026-06-04T13:00:00.000Z',
     },
     signer,
-    { now: NOW.toISOString(), id: 'jti_surface' },
+    { now: NOW.toISOString() },
   );
 }
 

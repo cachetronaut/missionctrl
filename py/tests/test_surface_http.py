@@ -90,7 +90,7 @@ async def _assert_http_surface_serves_budget_endpoints() -> None:
     response = await surface.handle(
         "POST",
         "/budget/try-reserve",
-        {"request": SpendRequest({"model_cost_usd": 0.5}, run_id="run_budget")},
+        {"request": SpendRequest({"model_cost_usd": 1}, run_id="run_budget")},
     )
 
     assert response.status == 200

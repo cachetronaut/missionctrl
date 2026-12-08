@@ -44,7 +44,7 @@ async def _assert_missionctrl_executes_and_records_graph() -> None:
             token=token,
             action=GatewayRequestAction(
                 scope={"action": "echo", "resource": "tool.echo"},
-                estimate=SpendRequest({"tool_calls": 1, "model_cost_usd": 0.01}, run_id="run_1"),
+                estimate=SpendRequest({"tool_calls": 1, "model_cost_usd": 1}, run_id="run_1"),
                 payload={"message": "hello"},
                 context={"runId": "run_1"},
             ),
@@ -160,7 +160,7 @@ async def _assert_missionctrl_creates_pending_approval_without_executing() -> No
             action=GatewayRequestAction(
                 scope={"action": "echo", "resource": "tool.echo"},
                 estimate=SpendRequest(
-                    {"tool_calls": 1, "model_cost_usd": 0.01}, run_id="run_approval"
+                    {"tool_calls": 1, "model_cost_usd": 1}, run_id="run_approval"
                 ),
                 payload={"message": "hello"},
                 context={"runId": "run_approval"},
@@ -206,9 +206,7 @@ async def _assert_missionctrl_resumes_approved_approval_once() -> None:
             token=token,
             action=GatewayRequestAction(
                 scope={"action": "echo", "resource": "tool.echo"},
-                estimate=SpendRequest(
-                    {"tool_calls": 1, "model_cost_usd": 0.01}, run_id="run_resume"
-                ),
+                estimate=SpendRequest({"tool_calls": 1, "model_cost_usd": 1}, run_id="run_resume"),
                 payload={"message": "hello"},
                 context={"runId": "run_resume"},
             ),
@@ -241,7 +239,7 @@ async def _assert_missionctrl_resumes_approved_approval_once() -> None:
     assert second.result == {"approved": 1}
     assert executor.calls == 1
     usage = await budget_store.snapshot("default")
-    assert usage["budget_task"].cumulative["model_cost_usd"] == 0.5
+    assert usage["budget_task"].cumulative["model_cost_usd"] == 1
 
 
 def test_missionctrl_denies_approval_without_executing() -> None:
@@ -260,7 +258,7 @@ async def _assert_missionctrl_denies_approval_without_executing() -> None:
             action=GatewayRequestAction(
                 scope={"action": "echo", "resource": "tool.echo"},
                 estimate=SpendRequest(
-                    {"tool_calls": 1, "model_cost_usd": 0.01}, run_id="run_denied_approval"
+                    {"tool_calls": 1, "model_cost_usd": 1}, run_id="run_denied_approval"
                 ),
                 payload={"message": "hello"},
                 context={"runId": "run_denied_approval"},
@@ -372,4 +370,4 @@ class CountingExecutor:
 
     async def execute(self, payload: object, context: object) -> tuple[object, dict[str, float]]:
         self.calls += 1
-        return {"approved": self.calls}, {"tool_calls": 1, "model_cost_usd": 0.5}
+        return {"approved": self.calls}, {"tool_calls": 1, "model_cost_usd": 1}

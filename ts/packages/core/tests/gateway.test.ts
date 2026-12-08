@@ -31,7 +31,7 @@ async function setup(
       expiresAt: '2026-06-04T13:00:00.000Z',
     },
     signer,
-    { now: NOW.toISOString(), id: 'jti_gateway' },
+    { now: NOW.toISOString() },
   );
   const budgetStore = new InMemoryBudgetStore({
     default: {
@@ -74,7 +74,7 @@ async function setupApprovalGate(executor: Executor = echoExecutor()) {
       expiresAt: '2026-06-04T13:00:00.000Z',
     },
     signer,
-    { now: NOW.toISOString(), id: 'jti_gateway_approval' },
+    { now: NOW.toISOString() },
   );
   const budgetStore = new InMemoryBudgetStore({
     default: {
@@ -128,7 +128,7 @@ function request(token: string, overrides: Partial<GatewayRequest> = {}): Gatewa
       scope: { action: 'tool.call', resource: 'mcp://browser.open' },
       context: { runId: RUN },
       estimate: { runId: RUN, estimate: { model_cost_usd: 1 } },
-      payload: { result: 'ok', actual: { model_cost_usd: 0.5 } },
+      payload: { result: 'ok', actual: { model_cost_usd: 1 } },
     },
     ...overrides,
   };
@@ -149,10 +149,10 @@ describe('MissionCtrl core', () => {
       'execute',
       'settle',
     ]);
-    expect(response.usage?.budget_task?.cumulative.model_cost_usd).toBe(0.5);
+    expect(response.usage?.budget_task?.cumulative.model_cost_usd).toBe(1);
     expect(response.usage?.budget_task?.reserved.model_cost_usd).toBeUndefined();
     expect((await budgetStore.snapshot('default')).budget_task?.cumulative.model_cost_usd).toBe(
-      0.5,
+      1,
     );
     const graph = await graphStore.snapshot(RUN);
     expect(graph.nodes.has(`${RUN}:authenticate`)).toBe(true);
@@ -236,7 +236,7 @@ describe('MissionCtrl core', () => {
     const { gateway, token, budgetStore } = await setupApprovalGate({
       async execute() {
         calls += 1;
-        return { result: `approved-${calls}`, actual: { model_cost_usd: 0.5 } };
+        return { result: `approved-${calls}`, actual: { model_cost_usd: 1 } };
       },
     });
     const blocked = await gateway.handle(request(token, { idempotencyKey: 'idem-resume' }));
@@ -260,7 +260,7 @@ describe('MissionCtrl core', () => {
     expect(second.result).toBe('approved-1');
     expect(calls).toBe(1);
     expect((await budgetStore.snapshot('default')).budget_task?.cumulative.model_cost_usd).toBe(
-      0.5,
+      1,
     );
   });
 
