@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any, cast
 
-from deltav import Reservation
+from deltav import Reservation, Spend
 from grantz import Grant, TokenClaims, attenuate, authorize, verify
 from launchgate import ApprovalSpec, expire_if_due
 from launchgate import request as request_approval
@@ -217,7 +217,7 @@ class MissionCtrl:
             await add_step("execute", True, {"actual": actual})
 
             await self._config.budget_store.settle(
-                self._config.budget_stack_id, reservation, actual
+                self._config.budget_stack_id, reservation, _settlement_spend(actual)
             )
             run.reservations.pop(reservation.id, None)
             run.status = "settled"
@@ -334,7 +334,7 @@ class MissionCtrl:
             await add_step("execute", True, {"actual": actual, "approvalId": approval.id})
 
             await self._config.budget_store.settle(
-                self._config.budget_stack_id, reservation, actual
+                self._config.budget_stack_id, reservation, _settlement_spend(actual)
             )
             run.reservations.pop(reservation.id, None)
             run.status = "settled"
@@ -450,6 +450,12 @@ def create_gateway(config: GatewayConfig) -> MissionCtrl:
 
 def allow_within_token() -> AllowWithinTokenPolicy:
     return AllowWithinTokenPolicy()
+
+
+def _settlement_spend(actual: dict[str, float]) -> Spend:
+    if any(type(amount) is not int for amount in actual.values()):
+        raise ValueError("Actual spend must use integer units")
+    return cast(Spend, actual)
 
 
 def _deny(stage: DecisionStage, reason: str, trail: list[DecisionStep]) -> GatewayResponse:

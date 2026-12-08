@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 
 [[package]]
@@ -151,16 +151,16 @@ wheels = [
 
 [[package]]
 name = "deltav"
-version = "0.0.0"
+version = "0.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dockbay" },
     { name = "psycopg", extra = ["binary"] },
     { name = "psycopg-pool" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/92/1b/f84276f39cdcbc8acdd9a4078deedcfc111ffc3548af71bc1f46241b146d/deltav-0.0.0.tar.gz", hash = "sha256:779c44af6bdcfea85d52c92ee3ffa8d26bdf319e8f0b1751bfbf86410766e644", size = 20061, upload-time = "2026-06-09T00:56:34.938Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2f/e2/454206006304b47ca8695ca835fa281d8695bc34889387a6c622565d13e3/deltav-0.0.1.tar.gz", hash = "sha256:951b2a12a23517f43793f29752523a851cda42a9a2de1acb0970df8d6bd022de", size = 23607, upload-time = "2026-12-08T21:47:08.098Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4a/00/137499ef237d698d9b8df9aec37f2129eb2781a9d443b152401dd56ab4af/deltav-0.0.0-py3-none-any.whl", hash = "sha256:9137f1554b24f9ee400344d5050370804c7c89e8346c6be8b512d05ce439979e", size = 9181, upload-time = "2026-06-09T00:56:33.839Z" },
+    { url = "https://files.pythonhosted.org/packages/ed/05/d4bbff7c9ea0f2d810e7b6f8583c552a2e2694eaeef28b9f0cbb6e5ab9ff/deltav-0.0.1-py3-none-any.whl", hash = "sha256:be0324b1ed10e41047b6b6891f54d0207fd93351b47d4e72b271b9b071300755", size = 10779, upload-time = "2026-12-08T21:47:07.011Z" },
 ]
 
 [[package]]

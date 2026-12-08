@@ -28,7 +28,7 @@ describe('createMissionCtrl', () => {
         scope: { action: 'tool.call', resource: 'mcp://browser.open' },
         context: { runId: 'run_laptop_demo' },
         estimate: { runId: 'run_laptop_demo', estimate: { model_cost_usd: 1 } },
-        payload: { result: 'demo-ok', actual: { model_cost_usd: 0.25 } },
+        payload: { result: 'demo-ok', actual: { model_cost_usd: 1 } },
       },
     });
 
@@ -41,7 +41,7 @@ describe('createMissionCtrl', () => {
       'execute',
       'settle',
     ]);
-    expect(response.usage?.budget_local_task?.cumulative.model_cost_usd).toBe(0.25);
+    expect(response.usage?.budget_local_task?.cumulative.model_cost_usd).toBe(1);
     const graph = await wiring.graphStore.snapshot('run_laptop_demo');
     expect(graph.nodes.has('run_laptop_demo:authenticate')).toBe(true);
     expect(graph.nodes.has('run_laptop_demo:result')).toBe(true);
