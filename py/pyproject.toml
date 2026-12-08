@@ -44,30 +44,5 @@ target-version = "py311"
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.pytest.ini_options]
-pythonpath = [
-  "src",
-  "../../launchgate/py/src",
-  "../../nvoke/py/src",
-  "../../plugg/py/src",
-  "../../verdik/py/src",
-  "../../dockbay/py/src",
-  "../../deltav/py/src",
-  "../../grantz/py/src",
-  "../../axiongraph/py/packages/core/src",
-  "../../axiongraph/py/packages/store-local/src",
-]
+pythonpath = ["src"]
 testpaths = ["tests"]
-
-[tool.ty.environment]
-extra-paths = [
-  "src",
-  "../../launchgate/py/src",
-  "../../nvoke/py/src",
-  "../../plugg/py/src",
-  "../../verdik/py/src",
-  "../../dockbay/py/src",
-  "../../deltav/py/src",
-  "../../grantz/py/src",
-  "../../axiongraph/py/packages/core/src",
-  "../../axiongraph/py/packages/store-local/src",
-]

@@ -26,6 +26,30 @@ jobs:
         working-directory: ts
     steps:
       - uses: actions/checkout@v4
+      - name: Checkout launchgate sibling
+        working-directory: .
+        run: git clone --depth 1 https://github.com/cachetronaut/launchgate.git ../launchgate
+      - name: Checkout nvoke sibling
+        working-directory: .
+        run: git clone --depth 1 https://github.com/cachetronaut/nvoke.git ../nvoke
+      - name: Checkout plugg sibling
+        working-directory: .
+        run: git clone --depth 1 https://github.com/cachetronaut/plugg.git ../plugg
+      - name: Checkout verdik sibling
+        working-directory: .
+        run: git clone --depth 1 https://github.com/cachetronaut/verdik.git ../verdik
+      - name: Checkout dockbay sibling
+        working-directory: .
+        run: git clone --depth 1 https://github.com/cachetronaut/dockbay.git ../dockbay
+      - name: Checkout deltav sibling
+        working-directory: .
+        run: git clone --depth 1 https://github.com/cachetronaut/deltav.git ../deltav
+      - name: Checkout grantz sibling
+        working-directory: .
+        run: git clone --depth 1 https://github.com/cachetronaut/grantz.git ../grantz
+      - name: Checkout axiongraph sibling
+        working-directory: .
+        run: git clone --depth 1 https://github.com/cachetronaut/axiongraph.git ../axiongraph
       - uses: pnpm/action-setup@v4
         with:
           version: 9.12.0
@@ -35,6 +59,30 @@ jobs:
           registry-url: https://registry.npmjs.org
           cache: pnpm
           cache-dependency-path: ts/pnpm-lock.yaml
+      - name: Install launchgate TypeScript dependencies
+        working-directory: ../launchgate/ts
+        run: pnpm install --frozen-lockfile
+      - name: Install nvoke TypeScript dependencies
+        working-directory: ../nvoke/ts
+        run: pnpm install --frozen-lockfile
+      - name: Install plugg TypeScript dependencies
+        working-directory: ../plugg/ts
+        run: pnpm install --frozen-lockfile
+      - name: Install verdik TypeScript dependencies
+        working-directory: ../verdik/ts
+        run: pnpm install --frozen-lockfile
+      - name: Install dockbay TypeScript dependencies
+        working-directory: ../dockbay/ts
+        run: pnpm install --frozen-lockfile
+      - name: Install deltav TypeScript dependencies
+        working-directory: ../deltav/ts
+        run: pnpm install --frozen-lockfile
+      - name: Install grantz TypeScript dependencies
+        working-directory: ../grantz/ts
+        run: pnpm install --frozen-lockfile
+      - name: Install axiongraph TypeScript dependencies
+        working-directory: ../axiongraph/ts
+        run: pnpm install --frozen-lockfile
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Verify

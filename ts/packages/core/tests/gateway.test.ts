@@ -14,7 +14,10 @@ import { createGateway } from '../src/index';
 const NOW = new Date('2026-06-04T12:00:00.000Z');
 const RUN = 'run_gateway_core';
 
-async function setup(executor: Executor = echoExecutor()) {
+async function setup(
+  executor: Executor = echoExecutor(),
+  principalId: string = 'principal_dev_agent',
+) {
   const keyPair = generateLocalKeyPair('test-key');
   const signer = new Ed25519LocalSigner(keyPair);
   const verifier = new Ed25519LocalVerifier([keyPair]);
@@ -39,7 +42,7 @@ async function setup(executor: Executor = echoExecutor()) {
   const gateway = createGateway({
     auth: {
       async resolve() {
-        return { id: 'principal_dev_agent', kind: 'agent', claims: {} };
+        return { id: principalId, kind: 'agent', claims: {} };
       },
     },
     verifier,
@@ -171,6 +174,15 @@ describe('MissionCtrl core', () => {
 
     expect(response.ok).toBe(false);
     expect(response.denied).toEqual({ stage: 'authorize', reason: 'scope' });
+    expect(await budgetStore.snapshot('default')).toEqual({});
+  });
+
+  it('denies a token issued to a different authenticated principal before reserving', async () => {
+    const { gateway, token, budgetStore } = await setup(undefined, 'principal_other_agent');
+
+    const response = await gateway.handle(request(token));
+
+    expect(response.denied).toEqual({ stage: 'authorize', reason: 'subject' });
     expect(await budgetStore.snapshot('default')).toEqual({});
   });
 

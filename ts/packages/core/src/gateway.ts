@@ -107,19 +107,23 @@ class MissionCtrl implements Gateway {
       const principal = await this.config.auth.resolve(request.credential);
       await addStep('authenticate', true, { principalId: principal.id, kind: principal.kind });
 
-      const verified = await verify(request.token, this.config.verifier, {
-        now: this.now().toISOString(),
-      });
+      const now = this.now().toISOString();
+      const verified = await verify(request.token, this.config.verifier, { now });
       if (!verified.ok) {
         await addStep('authorize', false, { reason: verified.code });
         await this.recorder.recordResult(runId, 'blocked');
         return deny('authorize', verified.code, trail);
       }
 
-      const tokenDecision = authorize(verified.claims, {
-        scope: request.action.scope,
-        context: request.action.context,
-      });
+      const tokenDecision = await authorize(
+        verified.claims,
+        {
+          principal: principal.id,
+          scope: request.action.scope,
+          context: request.action.context,
+        },
+        { now },
+      );
       if (!tokenDecision.ok) {
         await addStep('authorize', false, { reason: tokenDecision.reason });
         await this.recorder.recordResult(runId, 'blocked');
