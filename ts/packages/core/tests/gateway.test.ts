@@ -151,9 +151,7 @@ describe('MissionCtrl core', () => {
     ]);
     expect(response.usage?.budget_task?.cumulative.model_cost_usd).toBe(1);
     expect(response.usage?.budget_task?.reserved.model_cost_usd).toBeUndefined();
-    expect((await budgetStore.snapshot('default')).budget_task?.cumulative.model_cost_usd).toBe(
-      1,
-    );
+    expect((await budgetStore.snapshot('default')).budget_task?.cumulative.model_cost_usd).toBe(1);
     const graph = await graphStore.snapshot(RUN);
     expect(graph.nodes.has(`${RUN}:authenticate`)).toBe(true);
     expect(graph.nodes.has(`${RUN}:result`)).toBe(true);
@@ -259,9 +257,7 @@ describe('MissionCtrl core', () => {
     expect(first.approval?.status).toBe('approved');
     expect(second.result).toBe('approved-1');
     expect(calls).toBe(1);
-    expect((await budgetStore.snapshot('default')).budget_task?.cumulative.model_cost_usd).toBe(
-      1,
-    );
+    expect((await budgetStore.snapshot('default')).budget_task?.cumulative.model_cost_usd).toBe(1);
   });
 
   it('records a denied approval without executing', async () => {
